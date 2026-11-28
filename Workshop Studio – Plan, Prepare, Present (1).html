@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop Studio – Plan, Prepare, Present</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14213d;--mut:#5b6784;--line:#dde3ee;--pri:#1d4ed8;--pri2:#e8efff;--ok:#0f9d58;--hd:#0b1b3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#161d30;--ink:#e8ecf6;--mut:#9aa6c4;--line:#27304a;--pri:#6c93ff;--pri2:#1c2850;--ok:#3ddc84;--hd:#070b17}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#161d30;--ink:#e8ecf6;--mut:#9aa6c4;--line:#27304a;--pri:#6c93ff;--pri2:#1c2850;--ok:#3ddc84;--hd:#070b17}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,Segoe UI,Roboto,'Noto Sans Telugu',sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 16px 0}
+.w{max-width:960px;margin:auto}
+h1{margin:0;font:700 22px Georgia,serif}header p{margin:2px 0 12px;color:#b8c4e6;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#b8c4e6;padding:10px 14px;font:600 14px inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:#fff;border-color:#6c93ff}
+main{max-width:960px;margin:auto;padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 12px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:70px}
+table{width:100%;border-collapse:collapse}th,td{padding:6px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+td input[type=number]{width:90px;padding:6px}
+.box{overflow-x:auto}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:600 14px inherit;cursor:pointer}
+.btn.s{background:var(--pri2);color:var(--pri)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--pri2);border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--pri)}.stat span{font-size:12px;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.chk input{width:auto;margin-top:4px}
+.chk.d span{text-decoration:line-through;color:var(--mut)}
+.row{display:flex;gap:8px;margin-bottom:8px}.row input:first-child{width:110px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px;background:var(--card)}.pill.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+#stage{background:var(--hd);color:#fff;border-radius:14px;min-height:340px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center}
+#stage h3{font:700 clamp(22px,5vw,34px) Georgia,serif;margin:0 0 14px}#stage li{font-size:clamp(15px,3.4vw,20px);margin:8px 0;color:#dbe4ff}#stage .k{color:#8fb0ff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+#rep{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace}
+#lg{float:right;padding:6px 12px;font-size:13px}
+@media print{header,nav,.no{display:none}section{display:none!important}#report{display:block!important}}
+</style></head><body>
+<header><div class="w"><button id="lg" class="btn s">తెలుగు</button><h1>Workshop Studio</h1><p>Plan · Prepare · Present · Report — cyber awareness events</p>
+<div id="prog" class="pills" style="margin:0 0 10px"></div><nav id="nav"><button data-t="plan" class="on">1 Plan</button><button data-t="prep">2 Prepare</button><button data-t="pres">3 Present</button><button data-t="report">4 Report</button></nav></div></header>
+<main>
+<section id="plan" class="on">
+<div class="card"><h2>Event details</h2><div class="g">
+<div><label>Event title</label><input id="title" placeholder="e.g. Safe Online Habits for Students"><div id="ts" class="pills" style="margin-top:8px"></div></div>
+<div><label>Event type</label><select id="etype"></select></div>
+<div><label>District</label><select id="dist"></select></div>
+<div><label>Organized by</label><select id="orgby"></select></div>
+<div><label>Organized at</label><select id="orgat"></select></div>
+<div><label>Venue / institution</label><input id="venue"></div>
+<div><label>Start date</label><input type="date" id="sd"></div>
+<div><label>End date</label><input type="date" id="ed"></div>
+<div><label>Resource person</label><input id="rp"></div>
+<div><label>Email</label><input id="em" type="email"></div>
+<div><label>Mobile</label><input id="mob" type="tel"></div></div></div>
+<div class="card"><h2>Expected audience</h2><div class="stats" style="margin-bottom:12px"><div class="stat"><b id="tm">0</b><span>Male</span></div><div class="stat"><b id="tf">0</b><span>Female</span></div><div class="stat"><b id="tt">0</b><span>Total</span></div></div>
+<div class="box"><table id="aud"><tr><th></th><th>Category</th><th>Male</th><th>Female</th></tr></table></div></div>
+<div class="card"><h2>Session agenda</h2><div id="ag"></div><button class="btn s" id="addag">+ Add slot</button></div>
+<div class="card"><h2>Objectives & notes</h2><textarea id="notes" placeholder="Learning outcomes, special requirements…"></textarea></div>
+</section>
+
+<section id="prep"><div class="card"><h2>Preparation checklist</h2><b id="pp">0%</b><div class="bar"><i id="pb"></i></div><div id="cl"></div>
+<div class="row no" style="margin-top:12px"><input id="ni" style="width:100%" placeholder="Add custom task"><button class="btn" id="na">Add</button></div></div></section>
+
+<section id="pres"><div class="card"><h2>Choose topics to present</h2><div class="pills" id="topics"></div></div>
+<div id="stage"></div><div class="ctl"><button class="btn s" id="pv">← Back</button><span id="pc"></span><button class="btn" id="nx">Next →</button></div>
+<p style="color:var(--mut);font-size:13px">Tip: use ← → keys. Slide titles come from your Plan tab.</p></section>
+
+<section id="report"><div class="card"><h2>One-page report summary</h2><div id="rep"></div><p class="no"><button class="btn" onclick="print()">Print / Save PDF</button> <button class="btn s" id="cp">Copy text</button> <button class="btn s" id="rs">Reset all</button></p></div>
+<div class="card no"><h2>Upload checklist (portal)</h2><p style="margin:0;color:var(--mut)">One-page report (PDF ≤5MB) · Brochure (PDF ≤5MB, optional) · 3 event photos (JPG/JPEG ≤5MB each).</p></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const L={etype:["Awareness Workshop","Awareness Webinar","Awareness Training","National Cybersecurity Awareness Month 2026","Safer Internet Day 2026","Awareness Seminar","Interactive Session","Training of Trainers (ToT)","Hands-on Lab Session","Panel Discussion","Awareness Rally","Street Play","Quiz / Poster Competition","Exhibition / Stall","Other"],
+dist:["Alluri Sitharama Raju","Anakapalli","Ananthapuramu","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Prakasam","Srikakulam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","Y.S.R."],
+orgby:["ADIO","Bodoland Territorial Council","CDAC","CertIn","Cyber Defender","DIO","I4C","ISEA institute","Master Trainer","NIELIT","NGO","Participating Institute","Police","SeMT","SIO","STPI","STQC","RCC","Other"],
+orgat:["School","College","Community","Govt Office","Corporate Office","IT Company","Non-IT Company","NGO","Hospital","Bank","Other"]};
+const cats=["Children","Students","Teachers/Faculty","Women","Employees","Govt Offices","Corporate","IT Companies","Non-IT Companies","Hospitals","Banks","Community","Health Sector","Judiciary","MSMEs","NGOs","Police","SHGs","Others"];
+const tasks=["Confirm date, venue and permissions","Invite participants / get attendance list","Prepare slides and demo material","Test projector, sound and internet","Print attendance sheet and feedback forms","Arrange brochures / handouts","Arrange photographer (3 JPG/JPEG photos)","Rehearse the session once","Collect attendance and photos on the day","Fill one-page report and upload to portal"];
+const T={"Phishing & fake links":["Check sender address and URL before clicking","Never share OTP, PIN or CVV","Urgency and prizes are red flags","Report suspicious messages"],
+"UPI & online payment fraud":["Never accept 'collect' requests you did not expect","Verify QR code is for paying, not receiving","Use official apps only","Dial 1930 immediately after fraud"],
+"Strong passwords & MFA":["Use long passphrases, unique per account","Enable two-factor authentication","Use a password manager","Never reuse banking passwords"],
+"Social media privacy":["Review privacy settings","Limit personal information shared","Think before you post","Block and report impersonators"],
+"Cyberbullying & child safety":["Do not respond; save evidence","Talk to a trusted adult","Report to platform and authorities","Parents: stay involved, not intrusive"],
+"Deepfakes & misinformation":["Pause before sharing","Verify with trusted sources","Look for unnatural audio/visual cues","Report manipulated content"],
+"Reporting cybercrime":["Helpline 1930 for financial fraud","File at cybercrime.gov.in","Keep screenshots, transaction IDs","Act within the golden hour"],
+"POSH Act (workplace harassment)":["Covers every workplace, including online/virtual","Internal Committee (IC) mandatory with 10+ employees","Complaint within 3 months of incident (extendable by 3)","Unwanted messages, morphed images, stalking count as cyber harassment","Inquiry is confidential; complaints can also go via SHe-Box portal"],
+"POCSO Act (child protection)":["Protects everyone under 18","Online grooming and sharing child sexual content are crimes","Anyone who knows of an offence has a duty to report","Childline 1098 · Police 112 · cybercrime.gov.in","Never forward or save such content","Child's identity must be kept confidential"]};
+const TT={"Phishing & fake links":["ఫిషింగ్ & నకిలీ లింకులు",["క్లిక్ చేసే ముందు పంపినవారి చిరునామా, URL చూడండి","OTP, PIN, CVV ఎవరికీ చెప్పవద్దు","తొందర పెట్టడం, బహుమతులు – ప్రమాద సంకేతాలు","అనుమానాస్పద సందేశాలను రిపోర్ట్ చేయండి"]],
+"UPI & online payment fraud":["UPI & ఆన్‌లైన్ చెల్లింపు మోసాలు",["ఊహించని 'collect' అభ్యర్థనలను అంగీకరించవద్దు","QR కోడ్ డబ్బు పంపడానికేనని, స్వీకరించడానికి కాదని నిర్ధారించుకోండి","అధికారిక యాప్‌లు మాత్రమే వాడండి","మోసం జరిగిన వెంటనే 1930కి కాల్ చేయండి"]],
+"Strong passwords & MFA":["బలమైన పాస్‌వర్డ్‌లు & MFA",["పొడవైన పాస్‌ఫ్రేజ్‌లు, ప్రతి ఖాతాకు ప్రత్యేకంగా","టూ-ఫ్యాక్టర్ ఆథెంటికేషన్ ఆన్ చేయండి","పాస్‌వర్డ్ మేనేజర్ వాడండి","బ్యాంకింగ్ పాస్‌వర్డ్‌లను మళ్లీ వాడవద్దు"]],
+"Social media privacy":["సోషల్ మీడియా గోప్యత",["ప్రైవసీ సెట్టింగ్‌లను సమీక్షించండి","వ్యక్తిగత సమాచారం తక్కువగా పంచుకోండి","పోస్ట్ చేసే ముందు ఆలోచించండి","నకిలీ ఖాతాలను బ్లాక్ చేసి రిపోర్ట్ చేయండి"]],
+"Cyberbullying & child safety":["సైబర్ బెదిరింపు & పిల్లల భద్రత",["స్పందించవద్దు; ఆధారాలు భద్రపరచండి","నమ్మకమైన పెద్దవారితో మాట్లాడండి","ప్లాట్‌ఫామ్‌కు, అధికారులకు రిపోర్ట్ చేయండి","తల్లిదండ్రులు: పిల్లలకు సన్నిహితంగా ఉండండి"]],
+"Deepfakes & misinformation":["డీప్‌ఫేక్‌లు & తప్పుడు సమాచారం",["షేర్ చేసే ముందు ఆగండి","నమ్మదగిన వనరులతో ధృవీకరించండి","అసహజమైన ఆడియో/వీడియో సంకేతాలు గమనించండి","తారుమారు చేసిన కంటెంట్‌ను రిపోర్ట్ చేయండి"]],
+"Reporting cybercrime":["సైబర్ నేరాల ఫిర్యాదు",["ఆర్థిక మోసాలకు హెల్ప్‌లైన్ 1930","cybercrime.gov.in లో ఫిర్యాదు చేయండి","స్క్రీన్‌షాట్లు, లావాదేవీ ID లు భద్రపరచండి","గోల్డెన్ అవర్‌లోనే చర్య తీసుకోండి"]],
+"POSH Act (workplace harassment)":["POSH చట్టం – పని ప్రదేశంలో లైంగిక వేధింపుల నివారణ",["పని ప్రదేశాలన్నిటికీ వర్తిస్తుంది – ఆన్‌లైన్/వర్చువల్ కూడా","10 లేదా అంతకంటే ఎక్కువ ఉద్యోగులున్న చోట అంతర్గత ఫిర్యాదుల కమిటీ (IC) తప్పనిసరి","ఘటన జరిగిన 3 నెలల్లో ఫిర్యాదు (మరో 3 నెలల వరకు పొడిగింపు సాధ్యం)","అవాంఛిత సందేశాలు, మార్ఫ్ చేసిన ఫోటోలు, వెంబడించడం సైబర్ వేధింపులే","విచారణ గోప్యంగా ఉంటుంది; SHe-Box పోర్టల్ ద్వారా కూడా ఫిర్యాదు చేయవచ్చు"]],
+"POCSO Act (child protection)":["POCSO చట్టం – పిల్లల లైంగిక నేరాల నుండి రక్షణ",["18 ఏళ్ల లోపు అందరినీ రక్షిస్తుంది","ఆన్‌లైన్ గ్రూమింగ్, పిల్లల అశ్లీల కంటెంట్ షేర్ చేయడం నేరం","నేరం గురించి తెలిసిన ప్రతి ఒక్కరికీ రిపోర్ట్ చేసే బాధ్యత ఉంది","చైల్డ్‌లైన్ 1098 · పోలీసు 112 · cybercrime.gov.in","అటువంటి కంటెంట్‌ను ఫార్వర్డ్ చేయవద్దు, సేవ్ చేయవద్దు","బాధిత పిల్లల గుర్తింపు గోప్యంగా ఉంచాలి"]]};
+const TE={"Workshop Studio":"వర్క్‌షాప్ స్టూడియో","Plan · Prepare · Present · Report — cyber awareness events":"ప్రణాళిక · సన్నద్ధత · ప్రదర్శన · నివేదిక — సైబర్ అవగాహన కార్యక్రమాలు","1 Plan":"1 ప్రణాళిక","2 Prepare":"2 సన్నద్ధత","3 Present":"3 ప్రదర్శన","4 Report":"4 నివేదిక","Event details":"కార్యక్రమ వివరాలు","Expected audience":"అంచనా హాజరీ","Session agenda":"సెషన్ ఎజెండా","Objectives & notes":"లక్ష్యాలు & గమనికలు","Event title":"కార్యక్రమ శీర్షిక","Event type":"కార్యక్రమ రకం","District":"జిల్లా","Organized by":"నిర్వహించినవారు","Organized at":"నిర్వహించిన చోటు","Venue / institution":"వేదిక / సంస్థ","Start date":"ప్రారంభ తేదీ","End date":"ముగింపు తేదీ","Resource person":"రిసోర్స్ పర్సన్","Email":"ఇమెయిల్","Mobile":"మొబైల్","Male":"పురుషులు","Female":"మహిళలు","Total":"మొత్తం","Category":"వర్గం","+ Add slot":"+ స్లాట్ జోడించు","Preparation checklist":"సన్నద్ధత చెక్‌లిస్ట్","Add":"జోడించు","Choose topics to present":"ప్రదర్శించాల్సిన అంశాలను ఎంచుకోండి","← Back":"← వెనుకకు","Next →":"తదుపరి →","Tip: use ← → keys. Slide titles come from your Plan tab.":"సూచన: ← → కీలు వాడండి. స్లైడ్ శీర్షికలు ప్రణాళిక ట్యాబ్ నుండి వస్తాయి.","One-page report summary":"ఒక పేజీ నివేదిక సారాంశం","Print / Save PDF":"ప్రింట్ / PDF సేవ్","Copy text":"టెక్స్ట్ కాపీ","Reset all":"అన్నీ రీసెట్","Upload checklist (portal)":"అప్‌లోడ్ చెక్‌లిస్ట్ (పోర్టల్)","One-page report (PDF ≤5MB) · Brochure (PDF ≤5MB, optional) · 3 event photos (JPG/JPEG ≤5MB each).":"ఒక పేజీ నివేదిక (PDF ≤5MB) · బ్రోచర్ (PDF ≤5MB, ఐచ్ఛికం) · 3 కార్యక్రమ ఫోటోలు (JPG/JPEG, ఒక్కొక్కటి ≤5MB).",
+"Children":"పిల్లలు","Students":"విద్యార్థులు","Teachers/Faculty":"ఉపాధ్యాయులు/అధ్యాపకులు","Women":"మహిళలు","Employees":"ఉద్యోగులు","Community":"సమాజం","Health Sector":"ఆరోగ్య రంగం","Judiciary":"న్యాయవ్యవస్థ","MSMEs":"MSMEలు","NGOs":"NGOలు","Police":"పోలీసు","SHGs":"SHGలు","Others":"ఇతరులు",
+"Welcome":"స్వాగతం","Cyber Awareness Workshop":"సైబర్ అవగాహన వర్క్‌షాప్","Presented by ":"ప్రదర్శకులు: ","Resource Person":"రిసోర్స్ పర్సన్","Agenda":"ఎజెండా","Today's agenda":"నేటి ఎజెండా","Topic":"అంశం","Close":"ముగింపు","Stay alert. Stay safe.":"అప్రమత్తంగా ఉండండి. సురక్షితంగా ఉండండి.","Report fraud: call 1930 · cybercrime.gov.in":"మోసం జరిగితే 1930కి కాల్ చేయండి · cybercrime.gov.in","Share what you learned with 3 people":"నేర్చుకున్నది కనీసం 3 మందితో పంచుకోండి","Questions & feedback":"ప్రశ్నలు & అభిప్రాయం","ready":"సిద్ధం",
+"Confirm date, venue and permissions":"తేదీ, వేదిక, అనుమతులు నిర్ధారించండి","Invite participants / get attendance list":"పాల్గొనేవారిని ఆహ్వానించండి / హాజరు జాబితా తీసుకోండి","Prepare slides and demo material":"స్లైడ్లు, డెమో సామగ్రి సిద్ధం చేయండి","Test projector, sound and internet":"ప్రొజెక్టర్, సౌండ్, ఇంటర్నెట్ పరీక్షించండి","Print attendance sheet and feedback forms":"హాజరు షీట్, అభిప్రాయ ఫారాలు ప్రింట్ చేయండి","Arrange brochures / handouts":"బ్రోచర్లు / హ్యాండౌట్లు సిద్ధం చేయండి","Arrange photographer (3 JPG/JPEG photos)":"ఫోటోగ్రాఫర్‌ను ఏర్పాటు చేయండి (3 JPG/JPEG ఫోటోలు)","Rehearse the session once":"సెషన్‌ను ఒకసారి రిహార్సల్ చేయండి","Collect attendance and photos on the day":"ఆ రోజు హాజరు, ఫోటోలు సేకరించండి","Fill one-page report and upload to portal":"ఒక పేజీ నివేదిక నింపి పోర్టల్‌లో అప్‌లోడ్ చేయండి"};
+Object.assign(T,{"POSH: What counts as harassment":["Unwelcome touch, advances or requests for sexual favours","Sexually coloured remarks, jokes or showing pornography","Unwelcome messages, calls, morphed images or stalking online","If it is unwelcome to the person, it can be harassment"],
+"POSH: Complaint & inquiry":["Written complaint to the Internal Committee within 3 months","IC can help the woman put the complaint in writing","Conciliation only if the complainant requests it","Inquiry within 90 days; employer acts within 60 days of the report"],
+"POSH: Employer duties":["Set up an Internal Committee with an external member","Display the policy and penalties at the workplace","Hold regular awareness workshops for staff","Non-compliance can attract a fine of up to ₹50,000"],
+"POCSO: Body safety & online grooming":["Teach safe vs unsafe touch; my body belongs to me","No secrets from parents; a trusted adult is always there","Online 'friends' asking for photos, secrets or private chats are red flags","Say no, get away, tell a trusted adult"],
+"POCSO: Mandatory reporting & procedure":["Anyone who knows of an offence must report to police or SJPU","Childline 1098 and Police 112 are available 24x7","Statement is recorded at the child's home or a place of their choice","Special Courts handle cases; the child's identity stays confidential"],
+"POCSO: Parents & teachers guide":["Watch for sudden fear, withdrawal or changes in behaviour","Listen calmly, believe the child, never blame them","Don't confront the accused or investigate yourself; report","Schools: safety policy, verified staff, a trained counsellor"]});
+Object.assign(TT,{"POSH: What counts as harassment":["POSH: వేధింపు అంటే ఏమిటి",["అవాంఛిత స్పర్శ, లైంగిక ప్రతిపాదనలు లేదా లైంగిక ప్రయోజనాల కోరిక","లైంగిక అర్థంతో వ్యాఖ్యలు, జోకులు లేదా అశ్లీల కంటెంట్ చూపడం","అవాంఛిత సందేశాలు, కాల్స్, మార్ఫ్ చేసిన ఫోటోలు లేదా ఆన్‌లైన్‌లో వెంబడించడం","అవతలి వ్యక్తికి ఇష్టం లేని ప్రవర్తన వేధింపు కావచ్చు"]],
+"POSH: Complaint & inquiry":["POSH: ఫిర్యాదు & విచారణ",["అంతర్గత కమిటీకి 3 నెలల్లో లిఖితపూర్వక ఫిర్యాదు","ఫిర్యాదు రాయడంలో IC సహాయం చేయవచ్చు","ఫిర్యాదుదారు కోరితేనే రాజీ ప్రక్రియ","90 రోజుల్లో విచారణ; నివేదిక తర్వాత 60 రోజుల్లో యజమాని చర్య"]],
+"POSH: Employer duties":["POSH: యజమాని బాధ్యతలు",["బయటి సభ్యునితో అంతర్గత కమిటీ ఏర్పాటు చేయాలి","విధానం, శిక్షలను కార్యాలయంలో ప్రదర్శించాలి","ఉద్యోగులకు క్రమం తప్పకుండా అవగాహన వర్క్‌షాప్‌లు నిర్వహించాలి","పాటించకపోతే ₹50,000 వరకు జరిమానా విధించవచ్చు"]],
+"POCSO: Body safety & online grooming":["POCSO: శరీర భద్రత & ఆన్‌లైన్ గ్రూమింగ్",["సురక్షిత, అసురక్షిత స్పర్శ నేర్పండి; నా శరీరం నాదే","తల్లిదండ్రుల నుండి రహస్యాలు వద్దు — నమ్మకమైన పెద్దవారికి చెప్పండి","ఫోటోలు, రహస్యాలు, ప్రైవేట్ చాట్ అడిగే ఆన్‌లైన్ 'స్నేహితులు' ప్రమాద సంకేతం","వద్దని చెప్పండి, అక్కడి నుండి వెళ్ళండి, పెద్దవారికి చెప్పండి"]],
+"POCSO: Mandatory reporting & procedure":["POCSO: తప్పనిసరి రిపోర్టింగ్ & విధానం",["నేరం గురించి తెలిసిన ప్రతి ఒక్కరూ పోలీసు లేదా SJPUకి తెలపాలి","చైల్డ్‌లైన్ 1098, పోలీసు 112 – 24 గంటలూ అందుబాటులో","పిల్లల ఇంట్లో లేదా వారు కోరిన చోట వాంగ్మూలం నమోదు","ప్రత్యేక కోర్టులు విచారిస్తాయి; పిల్లల గుర్తింపు గోప్యం"]],
+"POCSO: Parents & teachers guide":["POCSO: తల్లిదండ్రులు & ఉపాధ్యాయుల గైడ్",["ఆకస్మిక భయం, ఒంటరితనం, ప్రవర్తనలో మార్పులను గమనించండి","ప్రశాంతంగా వినండి, పిల్లను నమ్మండి, నిందించవద్దు","నిందితుడిని ఎదుర్కోవద్దు, మీరే దర్యాప్తు చేయవద్దు — రిపోర్ట్ చేయండి","పాఠశాలలు: భద్రతా విధానం, ధృవీకరించిన సిబ్బంది, శిక్షణ పొందిన కౌన్సిలర్"]]});
+Object.assign(TE,{"Govt Offices":"ప్రభుత్వ కార్యాలయాలు","Corporate":"కార్పొరేట్ సంస్థలు","IT Companies":"ఐటీ కంపెనీలు","Non-IT Companies":"నాన్-ఐటీ కంపెనీలు","Hospitals":"ఆసుపత్రులు","Banks":"బ్యాంకులు","Respect. Safety. Dignity.":"గౌరవం. భద్రత. ఆత్మగౌరవం.","Every child deserves to be safe.":"ప్రతి బిడ్డకు భద్రత పొందే హక్కు ఉంది.","Complaints: Internal Committee · SHe-Box portal":"ఫిర్యాదులు: అంతర్గత కమిటీ · SHe-Box పోర్టల్","Childline 1098 · Police 112":"చైల్డ్‌లైన్ 1098 · పోలీసు 112","Confirm Internal Committee members attend":"అంతర్గత కమిటీ సభ్యులు హాజరవుతారని నిర్ధారించండి","Keep a counsellor / child-protection contact on standby":"కౌన్సిలర్ / పిల్లల రక్షణ సంప్రదింపు వ్యక్తిని సిద్ధంగా ఉంచండి"});
+const PG={cyber:{n:["Cyber Safety Workshop","సైబర్ భద్రత వర్క్‌షాప్"],keys:["Phishing & fake links","UPI & online payment fraud","Strong passwords & MFA","Social media privacy","Cyberbullying & child safety","Deepfakes & misinformation","Reporting cybercrime"],top:["Phishing & fake links","UPI & online payment fraud","Reporting cybercrime"],ag:[{t:"10:00",x:"Welcome & introduction"},{t:"10:15",x:"Threat landscape"},{t:"11:00",x:"Live demo & Q&A"},{t:"11:45",x:"Pledge & feedback"}],pre:["Students","Teachers/Faculty","Community"],ti:[["Safe Online Habits for Everyone","సురక్షిత ఆన్‌లైన్ అలవాట్లు – అందరికీ"],["Stop. Think. Verify: Cyber Fraud Awareness","ఆగండి. ఆలోచించండి. ధృవీకరించండి: సైబర్ మోసాల అవగాహన"],["Digital India, Safe India: Cyber Hygiene Workshop","సురక్షిత డిజిటల్ భారత్: సైబర్ పరిశుభ్రత వర్క్‌షాప్"]],xt:[],hd:"Stay alert. Stay safe.",ev:["Cyber Hygiene Drive"],cl:["Report fraud: call 1930 · cybercrime.gov.in"]},
+posh:{n:["POSH Workshop","POSH వర్క్‌షాప్"],keys:["POSH Act (workplace harassment)","POSH: What counts as harassment","POSH: Complaint & inquiry","POSH: Employer duties"],top:["POSH Act (workplace harassment)","POSH: What counts as harassment","POSH: Complaint & inquiry","POSH: Employer duties"],ag:[{t:"10:00",x:"Welcome & ground rules"},{t:"10:20",x:"POSH Act overview"},{t:"11:00",x:"Case discussion"},{t:"11:40",x:"Complaint process & Q&A"}],pre:["Employees","Women","Teachers/Faculty"],ti:[["Safe & Respectful Workplaces: POSH Awareness","సురక్షిత, గౌరవప్రదమైన కార్యాలయాలు: POSH అవగాహన"],["Know Your Rights: POSH Act 2013 Workshop","మీ హక్కులు తెలుసుకోండి: POSH చట్టం 2013 వర్క్‌షాప్"],["Prevention of Sexual Harassment at Workplace","పని ప్రదేశంలో లైంగిక వేధింపుల నివారణ"]],xt:["Confirm Internal Committee members attend"],hd:"Respect. Safety. Dignity.",ev:["POSH Awareness Session","IC Members Orientation"],cl:["Complaints: Internal Committee · SHe-Box portal"]},
+pocso:{n:["POCSO Workshop","POCSO వర్క్‌షాప్"],keys:["POCSO Act (child protection)","POCSO: Body safety & online grooming","POCSO: Mandatory reporting & procedure","POCSO: Parents & teachers guide"],top:["POCSO Act (child protection)","POCSO: Body safety & online grooming","POCSO: Mandatory reporting & procedure","POCSO: Parents & teachers guide"],ag:[{t:"10:00",x:"Welcome & ground rules"},{t:"10:20",x:"POCSO Act overview"},{t:"11:00",x:"Body safety activity"},{t:"11:40",x:"Reporting steps & Q&A"}],pre:["Students","Teachers/Faculty","Community"],ti:[["Every Child Safe: POCSO Awareness Workshop","ప్రతి బిడ్డ సురక్షితం: POCSO అవగాహన వర్క్‌షాప్"],["Protecting Children Online & Offline: POCSO Act","పిల్లల రక్షణ – ఆన్‌లైన్ & ఆఫ్‌లైన్: POCSO చట్టం"],["Safe Touch, Safe Net: Child Protection Workshop","సురక్షిత స్పర్శ, సురక్షిత నెట్: పిల్లల రక్షణ వర్క్‌షాప్"]],xt:["Keep a counsellor / child-protection contact on standby"],hd:"Every child deserves to be safe.",ev:["Child Safety Session","Parent–Teacher Meeting"],cl:["Childline 1098 · Police 112"]}};
+const PK0=(()=>{try{return localStorage.getItem("ws_cur")}catch(e){}})();const PK=PG[PK0]?PK0:"cyber",KEY=PK=="cyber"?"ws1":"ws_"+PK;
+function progs(){$("prog").innerHTML=Object.keys(PG).map(k=>`<span class="pill ${k==PK?"on":""}" data-p="${k}">${PG[k].n[S.lang=="te"?1:0]}</span>`).join("");$("prog").querySelectorAll(".pill").forEach(p=>p.onclick=()=>{if(p.dataset.p==PK)return;save();try{localStorage.setItem("ws_cur",p.dataset.p)}catch(e){}location.reload()})}
+const x=s=>S.lang=="te"&&TE[s]||s;const tp=k=>S.lang=="te"&&TT[k]?TT[k]:[k,T[k]];
+const SEL="h1,header p,nav button,h2,label:not(.chk),th,.stat span,.btn:not(#lg),section>.card>p:not(.no),#pres>p,#aud td:nth-child(2)";
+function tr(){document.documentElement.lang=S.lang=="te"?"te":"en";document.querySelectorAll(SEL).forEach(e=>{const k=e.dataset.en||(e.dataset.en=e.textContent.trim());if(!k)return;e.textContent=S.lang=="te"&&TE[k]||k});$("ts").innerHTML=PG[PK].ti.map((t,i)=>`<span class="pill" data-i="${i}">${t[S.lang=="te"?1:0]}</span>`).join("");$("ts").querySelectorAll(".pill").forEach(p=>p.onclick=()=>{const v=PG[PK].ti[p.dataset.i][S.lang=="te"?1:0];$("title").value=v;S.f.title=v;save();rep();stage()});$("lg").textContent=S.lang=="te"?"English":"తెలుగు"}
+let S={lang:"en",f:{},aud:{},ag:PG[PK].ag,done:{},custom:[],top:PG[PK].top,i:0};
+try{const x=localStorage.getItem(KEY);if(x)S=Object.assign(S,JSON.parse(x));S.lang=localStorage.getItem("ws_lang")||"en"}catch(e){}
+if(!Object.keys(S.aud).length)PG[PK].pre.forEach(c=>S.aud[c]={on:true,m:0,f:0});
+if(!S.f.title)S.f.title=PG[PK].ti[0][S.lang=="te"?1:0];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem("ws_lang",S.lang)}catch(e){}};
+L.etype.splice(-1,0,...PG[PK].ev);
+for(const k in L)$(k).innerHTML=(k=="dist"?"<option value=''>Choose district</option>":"<option value=''>Choose…</option>")+L[k].map(v=>`<option>${v}</option>`).join("");
+["title","etype","dist","orgby","orgat","venue","sd","ed","rp","em","mob","notes"].forEach(k=>{const e=$(k);if(S.f[k])e.value=S.f[k];e.oninput=()=>{S.f[k]=e.value;save();rep();stage()}});
+// audience
+const at=$("aud");cats.forEach((c,i)=>{const a=S.aud[c]||{};const r=at.insertRow();r.innerHTML=`<td><input type=checkbox ${a.on?"checked":""}></td><td>${c}</td><td>${c=="Women"?"–":`<input type=number min=0 value="${a.m||""}">`}</td><td><input type=number min=0 value="${a.f||""}"></td>`;
+const n=r.querySelectorAll("input");const up=()=>{const v=x=>+x?.value||0;const o={on:n[0].checked,m:c=="Women"?0:v(n[1]),f:v(n[c=="Women"?1:2])};if(o.m||o.f)n[0].checked=o.on=true;S.aud[c]=o;tot();save();rep()};n.forEach(x=>x.oninput=up)});
+function tot(){let m=0,f=0;for(const c in S.aud){const a=S.aud[c];if(a.on){m+=a.m||0;f+=a.f||0}}$("tm").textContent=m;$("tf").textContent=f;$("tt").textContent=m+f;return[m,f]}
+// agenda
+function ag(){$("ag").innerHTML=S.ag.map((a,i)=>`<div class=row><input type=time value="${a.t}" data-i=${i} data-k=t><input value="${a.x}" data-i=${i} data-k=x placeholder="Topic"><button class="btn s no" data-d=${i}>✕</button></div>`).join("");
+$("ag").querySelectorAll("input").forEach(e=>e.oninput=()=>{S.ag[e.dataset.i][e.dataset.k]=e.value;save();rep()});$("ag").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.ag.splice(b.dataset.d,1);ag();save();rep()})}
+$("addag").onclick=()=>{S.ag.push({t:"",x:""});ag()};
+// checklist
+function cl(){const all=[...tasks,...PG[PK].xt,...S.custom];$("cl").innerHTML=all.map((t,i)=>`<label class="chk ${S.done[i]?"d":""}" style="text-transform:none;font-size:15px;color:var(--ink);font-weight:400"><input type=checkbox data-i=${i} ${S.done[i]?"checked":""}><span>${x(t)}</span></label>`).join("");
+$("cl").querySelectorAll("input").forEach(e=>e.onchange=()=>{S.done[e.dataset.i]=e.checked;save();cl();rep()});const d=all.filter((_,i)=>S.done[i]).length,p=Math.round(100*d/all.length);$("pp").textContent=p+"% "+x("ready")+" ("+d+"/"+all.length+")";$("pb").style.width=p+"%"}
+$("na").onclick=()=>{const v=$("ni").value.trim();if(v){S.custom.push(v);$("ni").value="";save();cl()}};
+// presenter
+function pills(){$("topics").innerHTML=PG[PK].keys.map(k=>`<span class="pill ${S.top.includes(k)?"on":""}" data-k="${k}">${tp(k)[0]}</span>`).join("");$("topics").querySelectorAll(".pill").forEach(p=>p.onclick=()=>{const k=p.dataset.k;S.top=S.top.includes(k)?S.top.filter(y=>y!=k):[...S.top,k];p.classList.toggle("on");S.i=0;save();stage()})}
+function slides(){const f=S.f,[m,fe]=tot();return[{k:x("Welcome"),h:f.title||PG[PK].n[S.lang=="te"?1:0],b:[f.etype||"Awareness Workshop",[f.venue,f.dist].filter(Boolean).join(", "),x("Presented by ")+(f.rp||x("Resource Person"))].filter(Boolean)},
+{k:x("Agenda"),h:x("Today's agenda"),b:S.ag.filter(a=>a.x).map(a=>(a.t?a.t+" — ":"")+a.x)},
+...S.top.filter(k=>PG[PK].keys.includes(k)).map(t=>({k:x("Topic"),h:tp(t)[0],b:tp(t)[1]})),{k:x("Close"),h:x(PG[PK].hd),b:[...PG[PK].cl.map(s=>x(s)),x("Share what you learned with 3 people"),x("Questions & feedback")]}]}
+function stage(){const s=slides();S.i=Math.min(S.i,s.length-1);const c=s[S.i];$("stage").innerHTML=`<div class=k>${c.k}</div><h3>${c.h}</h3><ul>${c.b.map(x=>`<li>${x}</li>`).join("")}</ul>`;$("pc").textContent=(S.i+1)+" / "+s.length}
+$("nx").onclick=()=>{S.i++;stage()};$("pv").onclick=()=>{S.i=Math.max(0,S.i-1);stage()};
+onkeydown=e=>{if(!$("pres").classList.contains("on")||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=="ArrowRight")$("nx").click();if(e.key=="ArrowLeft")$("pv").click()};
+// report
+function rep(){const f=S.f,[m,fe]=tot(),a=cats.filter(c=>S.aud[c]?.on).map(c=>`  ${c}: M ${S.aud[c].m||0} / F ${S.aud[c].f||0}`).join("\n");
+$("rep").textContent=`EVENT REPORT — ${PG[PK].n[0]}\n\nTitle: ${f.title||"-"}\nType: ${f.etype||"-"}\nDistrict: ${f.dist||"-"}\nOrganized by: ${f.orgby||"-"}   At: ${f.orgat||"-"}\nVenue: ${f.venue||"-"}\nDates: ${f.sd||"-"} to ${f.ed||"-"}\nResource person: ${f.rp||"-"} | ${f.em||"-"} | ${f.mob||"-"}\n\nPARTICIPANTS (Male ${m}, Female ${fe}, Total ${m+fe})\n${a||"  -"}\n\nTOPICS: ${S.top.join(", ")||"-"}\n\nAGENDA\n${S.ag.filter(x=>x.x).map(x=>"  "+x.t+" "+x.x).join("\n")}\n\nNOTES: ${f.notes||"-"}`}
+$("cp").onclick=()=>{try{navigator.clipboard.writeText($("rep").textContent);$("cp").textContent="Copied ✓"}catch(e){}};
+$("rs").onclick=()=>{if(confirm("Clear all saved data?")){try{localStorage.removeItem("ws1")}catch(e){}location.reload()}};
+// tabs
+$("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on");scrollTo(0,0)});
+$("lg").onclick=()=>{S.lang=S.lang=="te"?"en":"te";save();tr();progs();pills();cl();stage()};
+progs();tot();ag();cl();pills();stage();rep();tr();
+</script></body></html>
